@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - Game Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,400&family=Orbitron:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-gamepad"></i> NEXUS
+        </div>
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search games...">
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="#">Leaderboard</a>
+            <div class="profile-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="home-view">
+        <!-- Hero Section -->
+        <section class="hero" onclick="openGame('snake')">
+            <div class="hero-content">
+                <span class="badge">Game of the Week</span>
+                <h1>CYBER SNAKE</h1>
+                <p>The classic returns with a neon vengeance. Survive the grid, consume data, grow your tail.</p>
+                <button class="play-btn"><i class="fa-solid fa-play"></i> PLAY NOW</button>
+            </div>
+            <div class="hero-bg"></div>
+        </section>
+
+        <!-- Game Categories -->
+        <section class="games-section">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-fire"></i> Trending Arcade</h2>
+                <button class="view-all">View All</button>
+            </div>
+
+            <div class="game-grid">
+                <!-- Game 1 -->
+                <div class="game-card" onclick="openGame('snake')">
+                    <div class="card-image snake-bg">
+                        <div class="overlay-play"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="card-info">
+                        <h3>Cyber Snake</h3>
+                        <p>Arcade / Survival</p>
+                    </div>
+                </div>
+
+                <!-- Game 2 -->
+                <div class="game-card" onclick="openGame('breakout')">
+                    <div class="card-image breakout-bg">
+                        <div class="overlay-play"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="card-info">
+                        <h3>Neon Breakout</h3>
+                        <p>Action / Classic</p>
+                    </div>
+                </div>
+
+                <!-- Game 3 -->
+                <div class="game-card" onclick="openGame('tictactoe')">
+                    <div class="card-image ttt-bg">
+                        <div class="overlay-play"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="card-info">
+                        <h3>Quantum Tic-Tac-Toe</h3>
+                        <p>Strategy / Logic</p>
+                    </div>
+                </div>
+
+                <!-- Game 4 -->
+                <div class="game-card" onclick="openGame('shooter')">
+                    <div class="card-image shooter-bg">
+                        <div class="overlay-play"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="card-info">
+                        <h3>Void Shooter</h3>
+                        <p>FPS / Survival</p>
+                    </div>
+                </div>
+
+                <!-- Game 5 -->
+                <div class="game-card" onclick="openGame('pong')">
+                    <div class="card-image pong-bg">
+                        <div class="overlay-play"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="card-info">
+                        <h3>Neon Pong</h3>
+                        <p>Sports / Classic</p>
+                    </div>
+                </div>
+
+                <!-- Game 6 -->
+                <div class="game-card" onclick="openGame('flappy')">
+                    <div class="card-image flappy-bg">
+                        <div class="overlay-play"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="card-info">
+                        <h3>Flappy Neon</h3>
+                        <p>Arcade / Endless</p>
+                    </div>
+                </div>
+
+                <!-- Game 7 -->
+                <div class="game-card" onclick="openGame('dodge')">
+                    <div class="card-image dodge-bg">
+                        <div class="overlay-play"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="card-info">
+                        <h3>Dodge Block</h3>
+                        <p>Action / Reflexes</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Game Player View (Hidden by default) -->
+    <div class="game-player hidden" id="game-player">
+        <div class="player-header">
+            <button class="back-btn" onclick="closeGame()"><i class="fa-solid fa-arrow-left"></i> Hub</button>
+            <h2 id="current-game-title">Cyber Snake</h2>
+
+            <div class="difficulty-selector" id="diff-selector">
+                <button class="diff-btn active" id="diff-beginner" onclick="setDifficulty('beginner')">Beginner</button>
+                <button class="diff-btn" id="diff-intermediate"
+                    onclick="setDifficulty('intermediate')">Intermediate</button>
+                <button class="diff-btn" id="diff-expert" onclick="setDifficulty('expert')">Expert</button>
+            </div>
+
+            <div class="score-display">LIVE SCORE: <span id="game-score">0</span></div>
+        </div>
+
+        <div class="canvas-container">
+            <!-- Game Over Screen -->
+            <div id="game-over-screen" class="hidden">
+                <h2 id="game-over-text">GAME OVER</h2>
+                <p>Final Score: <span id="final-score">0</span></p>
+                <button onclick="restartGame()"><i class="fa-solid fa-rotate-right"></i> Try Again</button>
+            </div>
+
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+            <!-- Controls Hint -->
+            <div class="controls-hint" id="controls-hint">
+                <i class="fa-solid fa-keyboard"></i> Use Arrow Keys to play
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
